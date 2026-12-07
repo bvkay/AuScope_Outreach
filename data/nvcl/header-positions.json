@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T03:38:02Z",
+ "generated": "2026-12-07T04:20:16Z",
  "source": "scripts/nvcl/coords.js - TSG header lat lon against the WFS collar of the hole each archive joined",
  "rule": "a class/state pair is used for placement when the p95 distance to the WFS collar is at most 5000 m over at least 5 validated rows; with fewer, the class's national verdict, except mga_inferred, which needs validated rows of its own state",
  "classes_by_state": {
@@ -22,15 +22,16 @@
    "swapped:neighbour_median": 8
   },
   "SA": {
-   "decimal": 352,
-   "zeroed": 804,
-   "decimal_swapped": 123,
+   "decimal": 378,
+   "zeroed": 890,
+   "decimal_swapped": 154,
    "decimal_sign": 39,
    "unresolved:whole_degrees": 16,
-   "unread": 508
+   "unread": 365
   },
   "TAS": {
-   "zeroed": 482,
+   "zeroed": 504,
+   "unread": 2,
    "decimal": 22,
    "swapped:single_zone": 1
   },
@@ -38,11 +39,11 @@
    "unread": 39
   },
   "WA": {
-   "unread": 820,
-   "decimal": 997,
-   "zeroed": 180,
+   "decimal": 1124,
+   "zeroed": 234,
    "decimal_swapped": 3,
-   "unresolved:3_zones_too_few_neighbours": 1,
+   "unresolved:3_zones_too_few_neighbours": 2,
+   "unread": 640,
    "decimal_sign": 2,
    "unresolved:degrees_outside_state": 2,
    "swapped:zone_from_datum": 1,
@@ -51,9 +52,9 @@
  },
  "validation": {
   "decimal/*": {
-   "n": 1616,
+   "n": 1767,
    "median_m": 2,
-   "p95_m": 200,
+   "p95_m": 85,
    "max_m": 1250214
   },
   "decimal/NT": {
@@ -69,7 +70,7 @@
    "max_m": 210
   },
   "decimal/SA": {
-   "n": 351,
+   "n": 377,
    "median_m": 3,
    "p95_m": 3,
    "max_m": 48839
@@ -81,9 +82,9 @@
    "max_m": 203
   },
   "decimal/WA": {
-   "n": 997,
+   "n": 1122,
    "median_m": 2,
-   "p95_m": 191,
+   "p95_m": 59,
    "max_m": 1250214
   },
   "decimal_sign/*": {
@@ -117,7 +118,7 @@
    "max_m": 45534
   },
   "decimal_swapped/*": {
-   "n": 127,
+   "n": 158,
    "median_m": 3,
    "p95_m": 3,
    "max_m": 34697
@@ -129,7 +130,7 @@
    "max_m": 1
   },
   "decimal_swapped/SA": {
-   "n": 123,
+   "n": 154,
    "median_m": 3,
    "p95_m": 3,
    "max_m": 1995
