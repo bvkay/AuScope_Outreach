@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A novel ALE scheme with the internal boundary for true free surface simulation in geodynamic models — M@TE</title>
+<meta name="description" content="We propose a novel scheme for modelling the true free surface within the finite element method (FEM), which integrates the “sticky air” approach into the ALE scheme. This method employs an internal boundary to accurately represent the free surface, referred to as ALE-IB. We implement this scheme…">
+<link rel="canonical" href="https://mate.science/models/Lu-2026-ALEIB-FreeSurface.html">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:site_name" content="M@TE — Model Atlas of the Earth">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mate.science/models/Lu-2026-ALEIB-FreeSurface.html">
+<meta property="og:title" content="A novel ALE scheme with the internal boundary for true free surface simulation in geodynamic models — M@TE">
+<meta property="og:description" content="We propose a novel scheme for modelling the true free surface within the finite element method (FEM), which integrates the “sticky air” approach into the ALE scheme. This method employs an internal boundary to accurately represent the free surface, referred to as ALE-IB. We implement this scheme…">
+<meta property="og:image" content="https://raw.githubusercontent.com/ModelAtlasofTheEarth/Lu-2026-ALEIB-FreeSurface/update-mate2/.website_material/graphics/landing_image.png">
+<meta name="citation_doi" content="10.25914/qz3n-p243">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "name": "A novel ALE scheme with the internal boundary for true free surface simulation in geodynamic models",
+ "description": "The accurate simulation of Earth's surface is essential for understanding lithospheric and mantle dynamics, especially in processes such as subduction and surface deformation. Traditional top boundary conditions, such as free-slip or no-slip, do not fully capture the complex interactions occurring at the surface. The commonly used “Sticky Air” method, while practical, suffers from several limitations, including increased computational cost and marker fluctuation issues. Additionally, free surface numerical fluctuations, known as the “drunken sailor instability”, are characteristic of all free surface simulations, including true Lagrangian free surface treatments and Arbitrary Lagrangian–Eulerian (ALE) methods. In this study, we propose a novel scheme within the finite element framework that integrates the “Sticky Air” concept into an ALE formulation by employing an internal boundary to simulate a true free surface, referred to as the ALE-IB. This approach effectively addresses the limitations of existing methods, notably by reducing marker fluctuation issues and enhancing numerical stability. Moreover, it maintains a true surface in the computational domain that can be further reshaped by surface processes such as erosion and deposition, and provides a foundational scheme for further coupling framework of tectonic modelling and landscape evolution modelling. We detail the theoretical formulation, implementation strategies, and validation through a series of numerical experiments. The results demonstrate that our method achieves higher accuracy and broader applicability compared to conventional techniques. Ultimately, this framework provides a more realistic and robust tool for geodynamic modelling of the Earth's free surface.",
+ "url": "https://mate.science/models/Lu-2026-ALEIB-FreeSurface.html",
+ "creator": [
+  {
+   "@type": "Person",
+   "name": "Neng Lu",
+   "@id": "https://orcid.org/0000-0001-9424-2315"
+  }
+ ],
+ "keywords": [
+  "free surface",
+  "ALE",
+  "internal boundary"
+ ],
+ "includedInDataCatalog": {
+  "@type": "DataCatalog",
+  "name": "M@TE — Model Atlas of the Earth",
+  "url": "https://mate.science"
+ },
+ "identifier": "https://doi.org/10.25914/qz3n-p243",
+ "sameAs": "https://doi.org/10.25914/qz3n-p243",
+ "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+ "datePublished": "2026-09-09T01:54:03.000Z",
+ "citation": {
+  "@type": "ScholarlyArticle",
+  "name": "A novel ALE scheme with the internal boundary for true free surface simulation in geodynamic models",
+  "identifier": "https://doi.org/10.5194/gmd-19-5191-2026"
+ },
+ "distribution": [
+  {
+   "@type": "DataDownload",
+   "contentUrl": "https://thredds.nci.org.au/thredds/catalog/nm08/MATE/Lu-2026-ALEIB-FreeSurface/catalog.html"
+  }
+ ],
+ "funder": [
+  {
+   "@type": "Organization",
+   "name": "ARC"
+  }
+ ],
+ "image": "https://raw.githubusercontent.com/ModelAtlasofTheEarth/Lu-2026-ALEIB-FreeSurface/update-mate2/.website_material/graphics/landing_image.png"
+}
+</script>
+<link rel="icon" type="image/png" href="../static/logos/auscope-icon-colour.png">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<link rel="stylesheet" href="../static/site.css">
+<script>
+// Visits are counted on the published site only, not on local or preview copies.
+if (location.hostname === 'mate.science') {
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-SW2X6STFYY';
+  document.head.appendChild(tag);
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-SW2X6STFYY', {anonymize_ip: true});
+}
+</script>
+</head>
+<body>
+<p class="preview-note">Preview for discussion. This is not the M@TE website; the real one is at <a href="https://mate.science/">mate.science</a>.</p>
+<header class="site-header">
+  <a class="brand" href="../index.html"><img src="../static/logos/auscope-icon-colour.png" alt="AuScope" width="35" height="36">
+    <span class="wordmark" role="img" aria-label="M@TE">M<span class="at"></span>TE</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="../index.html" aria-current="page">Models</a>
+    <a href="../news/index.html">News</a>
+    <a href="../about.html">About</a>
+    <a href="../team.html">Team</a>
+    <a class="plain" href="https://github.com/ModelAtlasofTheEarth/model-submission/issues/new?template=model_submission.yml">Submit a model</a>
+  </nav>
+  <div class="tagline">Model Atlas of the Earth</div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../index.html">Models</a> / Lu-2026-ALEIB-FreeSurface</p>
+
+  <div class="model-head">
+    <h1>A novel ALE scheme with the internal boundary for true free surface simulation in geodynamic models</h1>
+    <p class="byline"><b>Neng Lu</b> · 2026</p>
+  </div>
+
+
+  <div class="model-layout">
+    <div>
+      <figure class="panel lead-fig">
+        <img src="https://raw.githubusercontent.com/ModelAtlasofTheEarth/Lu-2026-ALEIB-FreeSurface/update-mate2/.website_material/graphics/landing_image.png" alt="Classification of methods used for simulating a free surface (indicated by the magenta line). Colored points represent markers for different materials. Methods include: (a) ALE scheme, (b) ALE scheme with the internal boundary (ALE-IB) and the “sticky air” method, and (c) Eulerian scheme with the “sticky air” method. The real interface refers to the actual free surface, while the virtual interface represents the surface obtained from numerical modelling." onerror="this.closest('figure').remove()">
+<figcaption>Classification of methods used for simulating a free surface (indicated by the magenta line). Colored points represent markers for different materials. Methods include: (a) ALE scheme, (b) ALE scheme with the internal boundary (ALE-IB) and the “sticky air” method, and (c) Eulerian scheme with the “sticky air” method. The real interface refers to the actual free surface, while the virtual interface represents the surface obtained from numerical modelling.</figcaption>      </figure>
+
+      <div class="panel">
+        <p class="label" style="margin-bottom:8px">Snapshot</p>
+        <p class="snapshot pre">We propose a novel scheme for modelling the true free surface within the finite element method (FEM), which integrates the “sticky air” approach into the ALE scheme. This method employs an internal boundary to accurately represent the free surface, referred to as ALE-IB. We implement this scheme for free surface simulations in the geodynamic codes Underworld 2 and Underworld 3.</p>
+      </div>
+
+      <div class="tabs" role="tablist" id="record-tabs">
+        <button role="tab" aria-selected="true" data-p="science">Science overview</button>
+        <button role="tab" aria-selected="false" data-p="software">Model &amp; software</button>
+        <button role="tab" aria-selected="false" data-p="meta">Metadata</button>
+      </div>
+
+      <section class="panel tabpanel" id="p-science">
+        <h2>Associated publication</h2>
+        <p>Neng Lu, Louis Moresi, Julian Giordani. <i>A novel ALE scheme with the internal boundary for true free surface simulation in geodynamic models.</i>
+<a href="https://doi.org/10.5194/gmd-19-5191-2026">doi:10.5194/gmd-19-5191-2026</a></p>
+        <h2>Abstract</h2>
+        <p class="pre">The accurate simulation of Earth&#39;s surface is essential for understanding lithospheric and mantle dynamics, especially in processes such as subduction and surface deformation. Traditional top boundary conditions, such as free-slip or no-slip, do not fully capture the complex interactions occurring at the surface. The commonly used “Sticky Air” method, while practical, suffers from several limitations, including increased computational cost and marker fluctuation issues. Additionally, free surface numerical fluctuations, known as the “drunken sailor instability”, are characteristic of all free surface simulations, including true Lagrangian free surface treatments and Arbitrary Lagrangian–Eulerian (ALE) methods. In this study, we propose a novel scheme within the finite element framework that integrates the “Sticky Air” concept into an ALE formulation by employing an internal boundary to simulate a true free surface, referred to as the ALE-IB. This approach effectively addresses the limitations of existing methods, notably by reducing marker fluctuation issues and enhancing numerical stability. Moreover, it maintains a true surface in the computational domain that can be further reshaped by surface processes such as erosion and deposition, and provides a foundational scheme for further coupling framework of tectonic modelling and landscape evolution modelling. We detail the theoretical formulation, implementation strategies, and validation through a series of numerical experiments. The results demonstrate that our method achieves higher accuracy and broader applicability compared to conventional techniques. Ultimately, this framework provides a more realistic and robust tool for geodynamic modelling of the Earth&#39;s free surface.</p>
+      </section>
+
+      <section class="panel tabpanel" id="p-software" hidden>
+        <h2>Software</h2>
+        <p>Underworld2, Underworld3 · <a href="https://doi.org/10.5281/zenodo.15128361">doi:10.5281/zenodo.15128361</a> · <a href="https://github.com/underworldcode/underworld2">Repository</a></p>
+        <h2>Input notes</h2>
+        <p class="pre">Models are set up with Python scripts. Models require underworld2 or nderworld3 to be run.</p>
+        <h2>Model setup</h2>
+        <figure>
+          <img loading="lazy" src="https://raw.githubusercontent.com/ModelAtlasofTheEarth/Lu-2026-ALEIB-FreeSurface/update-mate2/.website_material/graphics/model_setup_figure.png" alt="Model setup for (a) viscous relaxation of sinusoidal topography, (b) Rayleigh–Taylor instability, (c) delamination, (d) rising sphere, and (e) subduction. Ω indicates different material domains, with Ω0 specifically representing the air domain – used only in Eulerian and ALE-IB schemes. The dashed line marks the free surface, and the stars denote tracer locations used in some experiments." onerror="this.closest('figure').remove()">
+<figcaption style="padding-left:0">Model setup for (a) viscous relaxation of sinusoidal topography, (b) Rayleigh–Taylor instability, (c) delamination, (d) rising sphere, and (e) subduction. Ω indicates different material domains, with Ω0 specifically representing the air domain – used only in Eulerian and ALE-IB schemes. The dashed line marks the free surface, and the stars denote tracer locations used in some experiments.</figcaption>        </figure>
+      </section>
+
+      <section class="panel tabpanel" id="p-meta" hidden>
+        <h2>M@TE submission</h2>
+        <p><a href="https://github.com/ModelAtlasofTheEarth/Lu-2026-ALEIB-FreeSurface">github.com/ModelAtlasofTheEarth/Lu-2026-ALEIB-FreeSurface</a></p>
+        <h2>Licence</h2>
+        <p><a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC-BY-4.0</a></p>
+        <h2>Funding</h2>
+        <p>ARC</p>
+        <h2>Research tags</h2>
+        <ul class="tags"><li>free surface</li><li>ALE</li><li>internal boundary</li></ul>
+      </section>
+    </div>
+
+    <aside class="side">
+      <div class="panel">
+        <p class="label">Cite this model</p>
+        <p class="cite" id="cite">Lu, N. (2026). A novel ALE scheme with the internal boundary for true free surface simulation in geodynamic models [Data set]. AuScope, National Computational Infrastructure. https://doi.org/qz3n-p243</p>
+        <button class="btn ghost" id="copy-cite" type="button">Copy citation</button>
+      </div>
+
+      <div class="panel">
+        <p class="label">Get the model</p>
+<a class="btn" href="https://thredds.nci.org.au/thredds/catalog/nm08/MATE/Lu-2026-ALEIB-FreeSurface/catalog.html">Output data at NCI</a>        <a class="btn ghost" href="https://github.com/ModelAtlasofTheEarth/Lu-2026-ALEIB-FreeSurface">M@TE record on GitHub</a>
+      </div>
+
+      <div class="panel">
+        <dl class="kv">
+          <div><dt>M@TE DOI</dt><dd class="mono"><a href="https://doi.org/10.25914/qz3n-p243">10.25914/qz3n-p243</a></dd></div>
+<div><dt>Publication DOI</dt><dd class="mono"><a href="https://doi.org/10.5194/gmd-19-5191-2026">10.5194/gmd-19-5191-2026</a></dd></div><div><dt>Software</dt><dd>Underworld2, Underworld3</dd></div><div><dt>Topics</dt><dd><ul class="tags"><li>free surface</li><li>ALE</li><li>internal boundary</li></ul></dd></div>          <div><dt>Creators</dt><dd><ul class="people"><li><a href="https://orcid.org/0000-0001-9424-2315">Neng Lu</a></li></ul></dd></div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="fzone fleft"><a class="mono" href="https://github.com/ModelAtlasofTheEarth">GitHub ↗</a></div>
+  <div class="fzone fcenter">M@TE is enabled by <a href="https://www.auscope.org.au/">AuScope</a> · Model data hosted at <a href="https://nci.org.au/">NCI</a></div>
+  <div class="fzone fright"><span class="mono"><b>17</b> models</span></div>
+</footer>
+<div class="float-logos">
+  <a href="https://www.auscope.org.au/"><img src="../static/logos/auscope-ncris-colour.png" alt="AuScope and NCRIS"></a>
+  <a href="https://nci.org.au/"><img class="nci" src="../static/logos/nci.png" alt="NCI Australia"></a>
+</div>
+<script src="../static/site.js"></script>
+</body>
+</html>

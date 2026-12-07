@@ -2,16 +2,47 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="logos/auscope-icon-colour.png">
-<title>Team — M@TE (mockup)</title>
-<link rel="stylesheet" href="mockup.css?v=7">
+<title>Team — M@TE</title>
+<meta name="description" content="The people behind M@TE, how to submit a model and how to get in touch.">
+<link rel="canonical" href="https://mate.science/team.html">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:site_name" content="M@TE — Model Atlas of the Earth">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mate.science/team.html">
+<meta property="og:title" content="Team — M@TE">
+<meta property="og:description" content="The people behind M@TE, how to submit a model and how to get in touch.">
+<link rel="icon" type="image/png" href="static/logos/auscope-icon-colour.png">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="stylesheet" href="static/site.css">
+<script>
+// Visits are counted on the published site only, not on local or preview copies.
+if (location.hostname === 'mate.science') {
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-SW2X6STFYY';
+  document.head.appendChild(tag);
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-SW2X6STFYY', {anonymize_ip: true});
+}
+</script>
 </head>
-<body data-page="team">
-<!-- Team and contact. People, roles and wording are the live site's own (contact.qmd); photos are
-     loaded from mate.science, not copied.
-     One page for all mockups: mockup.css lays it out per mockup (see "Shared pages"). -->
+<body>
+<p class="preview-note">Preview for discussion. This is not the M@TE website; the real one is at <a href="https://mate.science/">mate.science</a>.</p>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="static/logos/auscope-icon-colour.png" alt="AuScope" width="35" height="36">
+    <span class="wordmark" role="img" aria-label="M@TE">M<span class="at"></span>TE</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Models</a>
+    <a href="news/index.html">News</a>
+    <a href="about.html">About</a>
+    <a href="team.html" aria-current="page">Team</a>
+    <a class="plain" href="https://github.com/ModelAtlasofTheEarth/model-submission/issues/new?template=model_submission.yml">Submit a model</a>
+  </nav>
+  <div class="tagline">Model Atlas of the Earth</div>
+</header>
 
 <main class="wrap page">
   <div class="page-head">
@@ -20,7 +51,18 @@
   </div>
 
   <div class="page-body">
-    <div class="page-main"><div class="team" id="people"></div></div>
+    <div class="page-main"><div class="team">
+      <article class="person"><img loading="lazy" src="images/people/sara-polanco.jpg" alt=""><div><h3>Sara Polanco</h3><p>Founder and Lead of the M@TE Team</p><a href="https://orcid.org/0000-0002-1270-4377">ORCID 0000-0002-1270-4377</a></div></article>
+      <article class="person"><img loading="lazy" src="images/people/julian-giordani.jpg" alt=""><div><h3>Julian Giordani</h3><p>Research Software Engineer</p><a href="https://orcid.org/0000-0003-4515-9296">ORCID 0000-0003-4515-9296</a></div></article>
+      <article class="person"><img loading="lazy" src="images/people/dan_sandiford.png" alt=""><div><h3>Dan Sandiford</h3><p>Research Fellow (Earth Data and Processes)</p><a href="https://orcid.org/0000-0002-2207-6837">ORCID 0000-0002-2207-6837</a></div></article>
+      <article class="person"><img loading="lazy" src="images/people/ben-mather.jpg" alt=""><div><h3>Ben Mather</h3><p>Computational Geophysicist</p></div></article>
+      <article class="person"><img loading="lazy" src="images/people/rebecca-farrington.jpg" alt=""><div><h3>Rebecca Farrington</h3><p>Director of Research Data Systems at AuScope</p><a href="https://orcid.org/0000-0002-2594-6965">ORCID 0000-0002-2594-6965</a></div></article>
+      <article class="person"><img loading="lazy" src="images/people/lauren-ilano.jpg" alt=""><div><h3>Lauren Ilano</h3><p>Research Assistant and Undergraduate</p></div></article>
+      <article class="person"><img loading="lazy" src="images/people/chris-alfonso.png" alt=""><div><h3>Chris Alfonso</h3><p>Research Assistant and PhD candidate</p><a href="https://orcid.org/0009-0009-6438-2945">ORCID 0009-0009-6438-2945</a></div></article>
+      <article class="person"><img loading="lazy" src="images/people/andres-rodriguez-corcho.jpg" alt=""><div><h3>Andres Rodriguez-Corcho</h3><p>Research Assistant</p><a href="https://orcid.org/0000-0002-1521-7910">ORCID 0000-0002-1521-7910</a></div></article>
+      <article class="person"><img loading="lazy" src="images/people/tim-white.jpeg" alt=""><div><h3>Tim White</h3><p>Data Science Software Engineer</p></div></article>
+      <article class="person"><img loading="lazy" src="images/people/xiaodong-qin.png" alt=""><div><h3>Xiaodong Qin</h3><p>Developer of GPlates</p></div></article>
+    </div></div>
 
     <aside class="page-side side" id="contact" aria-label="Contact">
       <div class="panel">
@@ -39,28 +81,15 @@
   </div>
 </main>
 
-<script src="data.js"></script>
-<script src="mockup.js?v=9"></script>
-<script>
-(function () {
-  var P = [
-    ['Sara Polanco', 'Founder and Lead of the M@TE Team', '0000-0002-1270-4377', 'sara-polanco.jpg'],
-    ['Julian Giordani', 'Research Software Engineer', '0000-0003-4515-9296', 'julian-giordani.jpg'],
-    ['Dan Sandiford', 'Research Fellow (Earth Data and Processes)', '0000-0002-2207-6837', 'dan_sandiford.png'],
-    ['Ben Mather', 'Computational Geophysicist', '', 'ben-mather.jpg'],
-    ['Rebecca Farrington', 'Director of Research Data Systems at AuScope', '0000-0002-2594-6965', 'rebecca-farrington.jpg'],
-    ['Lauren Ilano', 'Research Assistant and Undergraduate', '', 'lauren-ilano.jpg'],
-    ['Chris Alfonso', 'Research Assistant and PhD candidate', '0009-0009-6438-2945', 'chris-alfonso.png'],
-    ['Andres Rodriguez-Corcho', 'Research Assistant', '0000-0002-1521-7910', 'andres-rodriguez-corcho.jpg'],
-    ['Tim White', 'Data Science Software Engineer', '', 'tim-white.jpeg'],
-    ['Xiaodong Qin', 'Developer of GPlates', '', 'xiaodong-qin.png']
-  ];
-  document.getElementById('people').innerHTML = P.map(function (p) {
-    return '<article class="person"><img loading="lazy" src="https://mate.science/images/people/' + p[3] + '" alt="">' +
-      '<div><h3>' + p[0] + '</h3><p>' + p[1] + '</p>' +
-      (p[2] ? '<a href="https://orcid.org/' + p[2] + '">ORCID ' + p[2] + '</a>' : '') + '</div></article>';
-  }).join('');
-})();
-</script>
+<footer class="site-footer">
+  <div class="fzone fleft"><a class="mono" href="https://github.com/ModelAtlasofTheEarth">GitHub ↗</a></div>
+  <div class="fzone fcenter">M@TE is enabled by <a href="https://www.auscope.org.au/">AuScope</a> · Model data hosted at <a href="https://nci.org.au/">NCI</a></div>
+  <div class="fzone fright"><span class="mono"><b>17</b> models</span></div>
+</footer>
+<div class="float-logos">
+  <a href="https://www.auscope.org.au/"><img src="static/logos/auscope-ncris-colour.png" alt="AuScope and NCRIS"></a>
+  <a href="https://nci.org.au/"><img class="nci" src="static/logos/nci.png" alt="NCI Australia"></a>
+</div>
+<script src="static/site.js"></script>
 </body>
 </html>

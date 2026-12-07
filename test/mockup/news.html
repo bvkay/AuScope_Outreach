@@ -2,62 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="logos/auscope-icon-colour.png">
-<title>News — M@TE (mockup)</title>
-<link rel="stylesheet" href="mockup.css?v=7">
+<title>M@TE website preview</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=index.html">
 </head>
-<body data-page="news">
-<!-- News. The three dated items are the live site's own (news/index.qmd). "Latest models" is new:
-     it is filled from the model list, so the page has fresh content whenever a model is added.
-     One page for all mockups: mockup.css lays it out per mockup (see "Shared pages"). -->
-
-<main class="wrap page">
-  <div class="page-head">
-    <h1>News</h1>
-    <p class="lead">Announcements, publications and events from the M@TE community.</p>
-  </div>
-
-  <div class="page-body">
-    <div class="page-main">
-      <section>
-        <p class="label">Announcements</p>
-        <ul class="news-list">
-          <li><time datetime="2026-06">June 2026</time><div><h3>Website revamp</h3><p>The M@TE website is now powered by <a href="https://quarto.org/">Quarto</a>.</p></div></li>
-          <li><time datetime="2025-06">June 2025</time><div><h3>Recognised by NCI</h3><p>NCI recognises M@TE in its 2025 <a href="https://nci.org.au/about-us/annual-reports">annual report</a>, page 34.</p></div></li>
-          <li><time datetime="2025-01">January 2025</time><div><h3>Featured by RO-Crate</h3><p>M@TE features on the RO-Crate <a href="https://www.researchobject.org/ro-crate/mate">website</a>.</p></div></li>
-        </ul>
-      </section>
-
-      <section>
-        <p class="label">Latest models</p>
-        <div id="latest"></div>
-      </section>
-    </div>
-
-    <aside class="page-side side">
-      <div class="panel">
-        <p class="label">Follow M@TE</p>
-        <p>New models and platform updates are announced on GitHub.</p>
-        <a class="btn ghost" href="https://github.com/ModelAtlasofTheEarth">ModelAtlasofTheEarth on GitHub</a>
-      </div>
-    </aside>
-  </div>
-</main>
-
-<script src="data.js"></script>
-<script src="mockup.js?v=9"></script>
-<script>
-(function () {
-  // The latest models use the same component as the home page of the mockup this was opened from:
-  // [container class, component class, number shown].
-  var A = window.MATE;
-  var style = { 1: ['grid', 'card', 3], 2: ['strip-track', 'slide', 6], 3: ['rows', 'rowcard', 4], 4: ['grid', 'card', 4] }[A.layout];
-  var latest = document.getElementById('latest');
-  latest.className = style[0];
-  latest.innerHTML = A.models.slice(0, style[2]).map(function (m) { return A.tile(style[1], m); }).join('');
-})();
-</script>
+<body>
+<p>The mockups have been replaced by one preview of the site: <a href="index.html">open the preview</a>.</p>
 </body>
 </html>

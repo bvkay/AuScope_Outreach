@@ -2,15 +2,47 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="logos/auscope-icon-colour.png">
-<title>About — M@TE (mockup)</title>
-<link rel="stylesheet" href="mockup.css?v=7">
+<title>About — M@TE</title>
+<meta name="description" content="What M@TE is for, what you can do with it, and how it works.">
+<link rel="canonical" href="https://mate.science/about.html">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:site_name" content="M@TE — Model Atlas of the Earth">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mate.science/about.html">
+<meta property="og:title" content="About — M@TE">
+<meta property="og:description" content="What M@TE is for, what you can do with it, and how it works.">
+<link rel="icon" type="image/png" href="static/logos/auscope-icon-colour.png">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="stylesheet" href="static/site.css">
+<script>
+// Visits are counted on the published site only, not on local or preview copies.
+if (location.hostname === 'mate.science') {
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-SW2X6STFYY';
+  document.head.appendChild(tag);
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-SW2X6STFYY', {anonymize_ip: true});
+}
+</script>
 </head>
-<body data-page="about">
-<!-- About page. Wording is the live site's own (about.qmd), regrouped and without emoji.
-     One page for all mockups: mockup.css lays it out per mockup (see "Shared pages"). -->
+<body>
+<p class="preview-note">Preview for discussion. This is not the M@TE website; the real one is at <a href="https://mate.science/">mate.science</a>.</p>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="static/logos/auscope-icon-colour.png" alt="AuScope" width="35" height="36">
+    <span class="wordmark" role="img" aria-label="M@TE">M<span class="at"></span>TE</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Models</a>
+    <a href="news/index.html">News</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="team.html">Team</a>
+    <a class="plain" href="https://github.com/ModelAtlasofTheEarth/model-submission/issues/new?template=model_submission.yml">Submit a model</a>
+  </nav>
+  <div class="tagline">Model Atlas of the Earth</div>
+</header>
 
 <main class="wrap page">
   <div class="page-head">
@@ -32,7 +64,7 @@
 
       <section class="panel" id="cite">
         <p><b>Together we build reproducible, reusable, robust models. It takes a village, so please cite the models you use.</b></p>
-        <figure><img src="https://mate.science/images/Mate_trinity.jpg" alt="The M@TE trinity"></figure>
+        <figure><img src="images/Mate_trinity.jpg" alt="The M@TE trinity"></figure>
       </section>
 
       <section id="how">
@@ -41,7 +73,7 @@
         <div class="tiles how">
           <div class="tile"><p class="label">Packaging</p><h3>RO-Crates</h3><p>Model metadata is packaged using the <a href="https://www.researchobject.org/ro-crate/mate">RO-Crate standard</a>, a lightweight JSON-LD format that captures rich metadata and references model components. This keeps models machine-readable and FAIR.</p></div>
           <div class="tile"><p class="label">Submission</p><h3>GitHub</h3><p>Models are submitted through structured <a href="https://github.com/ModelAtlasofTheEarth/model-submission">GitHub issue templates</a>. Metadata is validated and enriched automatically, connecting to Crossref, DataCite and ORCID.</p></div>
-          <div class="tile"><p class="label">Showcasing</p><h3>Quarto</h3><p>The website is built with <a href="https://quarto.org">Quarto</a>, a scientific publishing system that delivers a fast, lightweight interface with figures, animations and interactive content.</p></div>
+          <div class="tile"><p class="label">Showcasing</p><h3>Static website</h3><p>The website is rebuilt from each model's RO-Crate, so a model page always shows what its repository records. Pages are plain HTML, with figures, animations and, for some models, an interactive viewer.</p></div>
           <div class="tile"><p class="label">Storage</p><h3>NCI GeoNetwork</h3><p>Model outputs are stored and preserved through NCI's <a href="https://geonetwork.nci.org.au/">GeoNetwork</a>, which supports terabyte-scale data, assigns persistent DOIs and makes models discoverable through standard catalogue services.</p></div>
         </div>
       </section>
@@ -57,30 +89,29 @@
       <div class="panel">
         <p class="label">The atlas today</p>
         <dl class="kv">
-          <div><dt>Models</dt><dd class="mono" id="n-models">–</dd></div>
-          <div><dt>Contributors</dt><dd class="mono" id="n-people">–</dd></div>
-          <div><dt>Years covered</dt><dd class="mono" id="n-years">–</dd></div>
+          <div><dt>Models</dt><dd class="mono">17</dd></div>
+          <div><dt>Contributors</dt><dd class="mono">54</dd></div>
+          <div><dt>Years covered</dt><dd class="mono">2020–2026</dd></div>
         </dl>
       </div>
       <div class="panel">
         <p class="label">Take part</p>
-        <a class="btn" id="browse" href="#">Browse the models</a>
+        <a class="btn" href="index.html">Browse the models</a>
         <a class="btn ghost" href="https://github.com/ModelAtlasofTheEarth/model-submission/issues/new?template=model_submission.yml">Submit a model</a>
       </div>
     </aside>
   </div>
 </main>
 
-<script src="data.js"></script>
-<script src="mockup.js?v=9"></script>
-<script>
-(function () {
-  var A = window.MATE, ys = A.models.map(function (m) { return m.year; }).filter(Boolean);
-  document.getElementById('n-models').textContent = A.models.length;
-  document.getElementById('n-people').textContent = A.nPeople;
-  document.getElementById('n-years').textContent = Math.min.apply(null, ys) + '–' + Math.max.apply(null, ys);
-  document.getElementById('browse').href = A.home;
-})();
-</script>
+<footer class="site-footer">
+  <div class="fzone fleft"><a class="mono" href="https://github.com/ModelAtlasofTheEarth">GitHub ↗</a></div>
+  <div class="fzone fcenter">M@TE is enabled by <a href="https://www.auscope.org.au/">AuScope</a> · Model data hosted at <a href="https://nci.org.au/">NCI</a></div>
+  <div class="fzone fright"><span class="mono"><b>17</b> models</span></div>
+</footer>
+<div class="float-logos">
+  <a href="https://www.auscope.org.au/"><img src="static/logos/auscope-ncris-colour.png" alt="AuScope and NCRIS"></a>
+  <a href="https://nci.org.au/"><img class="nci" src="static/logos/nci.png" alt="NCI Australia"></a>
+</div>
+<script src="static/site.js"></script>
 </body>
 </html>
