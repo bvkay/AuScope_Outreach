@@ -1,130 +1,4 @@
 {
- "Kay-2024-Vulcan": {
-  "sites": "vulcan-2022-sites.json",
-  "fields": [
-   {
-    "label": "Resistivity",
-    "unit": "Ω·m",
-    "volume": "vulcan-2022-model1.vti",
-    "vmin": 1,
-    "vmax": 1000,
-    "cmap": "ryb",
-    "solid": {
-     "max": 30,
-     "below_km": 1
-    },
-    "surfaces": [
-     100
-    ]
-   }
-  ],
-  "defaults": {
-   "from": [
-    1,
-    -1,
-    1.1
-   ],
-   "viewAngle": 30,
-   "ve": 1,
-   "marker": "cube",
-   "show": {
-    "walls": true,
-    "outline": true,
-    "axes": true,
-    "sites": false
-   },
-   "slices": {
-    "showDepth": false,
-    "showX": false,
-    "showY": false
-   },
-   "showSolid": true,
-   "solidOpacity": 100,
-   "surfaceOpacity": 40
-  },
-  "views": [
-   {
-    "name": "From above",
-    "defaults": {
-     "viewAngle": 30,
-     "ve": 1,
-     "marker": "cube",
-     "show": {
-      "walls": true,
-      "outline": true,
-      "axes": true,
-      "sites": false
-     },
-     "slices": {
-      "showDepth": false,
-      "showX": false,
-      "showY": false
-     },
-     "showSolid": true,
-     "solidOpacity": 100,
-     "surfaceOpacity": 40,
-     "view": "above"
-    },
-    "field": null
-   },
-   {
-    "name": "From the south",
-    "defaults": {
-     "viewAngle": 45,
-     "ve": 1,
-     "marker": "cube",
-     "show": {
-      "walls": true,
-      "outline": true,
-      "axes": true,
-      "sites": false
-     },
-     "slices": {
-      "showDepth": false,
-      "showX": false,
-      "showY": false
-     },
-     "showSolid": true,
-     "solidOpacity": 100,
-     "surfaceOpacity": 40,
-     "view": "south",
-     "tilt": 12
-    },
-    "field": null
-   },
-   {
-    "name": "From the east",
-    "defaults": {
-     "viewAngle": 45,
-     "ve": 1,
-     "marker": "cube",
-     "show": {
-      "walls": true,
-      "outline": true,
-      "axes": true,
-      "sites": false
-     },
-     "slices": {
-      "showDepth": false,
-      "showX": false,
-      "showY": false
-     },
-     "showSolid": true,
-     "solidOpacity": 100,
-     "surfaceOpacity": 40,
-     "view": "east",
-     "tilt": 12
-    },
-    "field": null
-   }
-  ],
-  "fit": "vulcan-2022-fit.json",
-  "defaultsName": "Cut-away from the south-east",
-  "fitRmsRange": [
-   0.5,
-   2
-  ]
- },
  "gollapalli-2025-sundamegathrust": {
   "note": "Drawn as a flat box. X and Y are distances at the surface; the real model narrows with depth.",
   "compass": [
@@ -291,5 +165,257 @@
    "ve": 1,
    "marker": "cube"
   }
+ },
+ "Kay-2022-Vulcan": {
+  "sites": "Kay-2022-Vulcan/sites.json",
+  "fields": [
+   {
+    "label": "Resistivity",
+    "unit": "Ω·m",
+    "volume": "Kay-2022-Vulcan/resistivity.vti",
+    "vmin": 1,
+    "vmax": 1000,
+    "cmap": "ryb",
+    "solid": {
+     "max": 30,
+     "below_km": 1
+    },
+    "surfaces": [
+     100
+    ]
+   }
+  ],
+  "defaults": {
+   "from": [
+    1,
+    -1,
+    1.1
+   ],
+   "viewAngle": 30,
+   "ve": 1,
+   "marker": "cube",
+   "show": {
+    "walls": true,
+    "outline": true,
+    "axes": true,
+    "sites": false
+   },
+   "slices": {
+    "showDepth": false,
+    "showX": false,
+    "showY": false
+   },
+   "showSolid": true,
+   "solidOpacity": 100,
+   "surfaceOpacity": 40
+  },
+  "views": [
+   {
+    "name": "From above",
+    "defaults": {
+     "viewAngle": 30,
+     "ve": 1,
+     "marker": "cube",
+     "show": {
+      "walls": true,
+      "outline": true,
+      "axes": true,
+      "sites": false
+     },
+     "slices": {
+      "showDepth": false,
+      "showX": false,
+      "showY": false
+     },
+     "showSolid": true,
+     "solidOpacity": 100,
+     "surfaceOpacity": 40,
+     "view": "above"
+    },
+    "field": null
+   },
+   {
+    "name": "From the south",
+    "defaults": {
+     "viewAngle": 45,
+     "ve": 1,
+     "marker": "cube",
+     "show": {
+      "walls": true,
+      "outline": true,
+      "axes": true,
+      "sites": false
+     },
+     "slices": {
+      "showDepth": false,
+      "showX": false,
+      "showY": false
+     },
+     "showSolid": true,
+     "solidOpacity": 100,
+     "surfaceOpacity": 40,
+     "view": "south",
+     "tilt": 12
+    },
+    "field": null
+   },
+   {
+    "name": "From the east",
+    "defaults": {
+     "viewAngle": 45,
+     "ve": 1,
+     "marker": "cube",
+     "show": {
+      "walls": true,
+      "outline": true,
+      "axes": true,
+      "sites": false
+     },
+     "slices": {
+      "showDepth": false,
+      "showX": false,
+      "showY": false
+     },
+     "showSolid": true,
+     "solidOpacity": 100,
+     "surfaceOpacity": 40,
+     "view": "east",
+     "tilt": 12
+    },
+    "field": null
+   }
+  ],
+  "fit": "Kay-2022-Vulcan/fit.json",
+  "defaultsName": "Cut-away from the south-east",
+  "fitRmsRange": [
+   0.5,
+   2
+  ]
+ },
+ "Kay-2022-VulcanTear": {
+  "sites": "Kay-2022-VulcanTear/sites.json",
+  "fields": [
+   {
+    "label": "Resistivity",
+    "unit": "Ω·m",
+    "volume": "Kay-2022-VulcanTear/resistivity.vti",
+    "vmin": 1,
+    "vmax": 1000,
+    "cmap": "ryb",
+    "solid": {
+     "max": 30,
+     "below_km": 1
+    },
+    "surfaces": [
+     100
+    ]
+   }
+  ],
+  "defaults": {
+   "from": [
+    1,
+    -1,
+    1.1
+   ],
+   "viewAngle": 30,
+   "ve": 1,
+   "marker": "cube",
+   "show": {
+    "walls": true,
+    "outline": true,
+    "axes": true,
+    "sites": false
+   },
+   "slices": {
+    "showDepth": false,
+    "showX": false,
+    "showY": false
+   },
+   "showSolid": true,
+   "solidOpacity": 100,
+   "surfaceOpacity": 40
+  },
+  "views": [
+   {
+    "name": "From above",
+    "defaults": {
+     "viewAngle": 30,
+     "ve": 1,
+     "marker": "cube",
+     "show": {
+      "walls": true,
+      "outline": true,
+      "axes": true,
+      "sites": false
+     },
+     "slices": {
+      "showDepth": false,
+      "showX": false,
+      "showY": false
+     },
+     "showSolid": true,
+     "solidOpacity": 100,
+     "surfaceOpacity": 40,
+     "view": "above"
+    },
+    "field": null
+   },
+   {
+    "name": "From the south",
+    "defaults": {
+     "viewAngle": 45,
+     "ve": 1,
+     "marker": "cube",
+     "show": {
+      "walls": true,
+      "outline": true,
+      "axes": true,
+      "sites": false
+     },
+     "slices": {
+      "showDepth": false,
+      "showX": false,
+      "showY": false
+     },
+     "showSolid": true,
+     "solidOpacity": 100,
+     "surfaceOpacity": 40,
+     "view": "south",
+     "tilt": 12
+    },
+    "field": null
+   },
+   {
+    "name": "From the east",
+    "defaults": {
+     "viewAngle": 45,
+     "ve": 1,
+     "marker": "cube",
+     "show": {
+      "walls": true,
+      "outline": true,
+      "axes": true,
+      "sites": false
+     },
+     "slices": {
+      "showDepth": false,
+      "showX": false,
+      "showY": false
+     },
+     "showSolid": true,
+     "solidOpacity": 100,
+     "surfaceOpacity": 40,
+     "view": "east",
+     "tilt": 12
+    },
+    "field": null
+   }
+  ],
+  "fit": "Kay-2022-VulcanTear/fit.json",
+  "defaultsName": "Cut-away from the south-east",
+  "fitRmsRange": [
+   0.5,
+   2
+  ]
  }
 }
